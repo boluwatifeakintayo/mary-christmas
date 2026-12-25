@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Merry Christmas Beautiful 🎁 — For Mary</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --pink: #ef5da8; --pink-deep: #e0448f; --ink: #6b2340; --paper: #fff7fa;
+    --red: #c9252c;
+  }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    font-family: 'Segoe UI', system-ui, sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, #c9d8f5 0%, #dde7fa 45%, #cfdcf7 100%);
+    overflow-x: hidden;
+  }
+  /* twinkling stars */
+  .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; color: #fff; animation: twinkle ease-in-out infinite; user-select: none; }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+
+  /* ===== book ===== */
+  .book-wrap { position: relative; z-index: 1; perspective: 1600px; }
+  .book {
+    position: relative; width: min(380px, 92vw); aspect-ratio: 3/4.1;
+    transform-style: preserve-3d;
+  }
+  .page {
+    position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+    backface-visibility: hidden; transform-origin: left center;
+    transition: transform .8s cubic-bezier(.4,.1,.2,1), opacity .1s .4s;
+    box-shadow: 0 18px 50px rgba(60,80,140,.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 26px 22px; gap: 12px;
+    background: var(--paper);
+  }
+  .page.flipped { transform: rotateY(-105deg); pointer-events: none; }
+  .page::after { /* page edge shading */
+    content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none;
+    box-shadow: inset 12px 0 24px -12px rgba(107,35,64,.25), inset 0 0 0 1px rgba(224,68,143,.25);
+  }
+
+  /* cover */
+  .cover {
+    background: linear-gradient(165deg, #f47bb6 0%, var(--pink) 55%, var(--pink-deep) 100%);
+    color: #fff; cursor: pointer;
+    animation: coverIn .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes coverIn { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+  .cover .bow { font-size: 64px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.2)); animation: bob 2.6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .cover h1 {
+    font-family: 'Comic Sans MS', 'Segoe Script', cursive; font-weight: 600;
+    font-size: clamp(30px, 8vw, 42px); line-height: 1.15; text-shadow: 0 3px 8px rgba(0,0,0,.18);
+  }
+  .cover p { font-size: 14px; opacity: .95; letter-spacing: .04em; }
+  .cover .hearts { font-size: 14px; letter-spacing: 6px; }
+  .cover .tap {
+    margin-top: 8px; font-size: 13px; background: rgba(255,255,255,.2);
+    padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  /* inside pages */
+  .page .big { font-size: 44px; line-height: 1; }
+  .page h2 {
+    font-family: 'Comic Sans MS', 'Segoe Script', cursive;
+    color: var(--pink-deep); font-size: clamp(20px, 5.5vw, 26px); line-height: 1.25;
+  }
+  .page .body { font-size: 15px; line-height: 1.65; color: var(--ink); max-width: 30ch; }
+  .page .fine { font-size: 12.5px; color: #a3677f; font-style: italic; }
+  .pagenum {
+    position: absolute; bottom: 12px; left: 0; right: 0;
+    font-size: 11px; color: #c98ba6; letter-spacing: .2em;
+  }
+
+  /* ---- concept: stretched hug doodle ---- */
+  .stretch {
+    font-family: 'Comic Sans MS', 'Segoe Print', cursive;
+    font-size: clamp(17px, 4.8vw, 22px); line-height: 1.5; color: #222;
+    max-width: 26ch;
+  }
+  .doodle { width: min(210px, 60%); height: auto; }
+
+  /* ---- concept: santa couple ---- */
+  .santa-page { background: #fdfdfb; justify-content: flex-start; padding-top: 40px; }
+  .santa-page .couple { width: min(250px, 75%); height: auto; }
+  .santa-quote {
+    font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+    font-size: clamp(16px, 4.5vw, 20px); color: #222; margin-top: 10px;
+  }
+  .santa-quote b { color: var(--red); font-family: 'Segoe Script', 'Comic Sans MS', cursive; font-weight: 400; }
+  .santa-hearts { font-size: 20px; letter-spacing: 10px; margin-top: 6px; }
+  .splat { position: absolute; border-radius: 50%; background: var(--red); pointer-events: none; }
+
+  /* final page */
+  .final {
+    background: linear-gradient(165deg, #fff0f6 0%, #ffe3ef 100%);
+  }
+  .frame { width: min(190px, 60%); margin-bottom: 4px; }
+  .frame img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    border-radius: 12px; border: 5px solid #fff; transform: rotate(-2deg);
+    box-shadow: 0 10px 24px rgba(60,80,140,.25); display: block;
+  }
+  .wa {
+    display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #06251a;
+    text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(37,211,102,.4); transition: transform .2s;
+  }
+  .wa:hover { transform: translateY(-2px); }
+
+  /* nav hint */
+  .hint {
+    position: relative; z-index: 1; margin-top: 18px; text-align: center;
+    font-size: 12.5px; color: #4a5d8a;
+  }
+  button.flipback {
+    position: relative; z-index: 1; margin: 10px auto 0; display: none;
+    background: transparent; border: 1px solid #7d92c4; color: #4a5d8a;
+    border-radius: 999px; padding: 6px 16px; font-size: 12px; cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page { transition-duration: .01s; }
+    .bow, .tap, .star, .cover { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="book-wrap">
+  <div class="book" id="book">
+
+    <!-- COVER — shows first, before anything -->
+    <section class="page cover" id="cover" role="button" tabindex="0" aria-label="Open the card">
+      <div class="bow">🎀</div>
+      <h1>Merry Christmas,<br>Beautiful</h1>
+      <p>a little book I made for you</p>
+      <div class="hearts">❤️ ✨ ❤️</div>
+      <span class="tap">tap to open ✨</span>
+    </section>
+
+    <!-- PAGE 1: Investigation -->
+    <section class="page">
+      <div class="big">😂</div>
+      <h2>The Investigation</h2>
+      <p class="body">Scientists searched everywhere for someone as beautiful as you, Mary Anozia Abiazie. They gave up… because they found you first — and got distracted by your smile.</p>
+      <p class="fine">(I asked a scientist once. He's still looking.)</p>
+      <div class="pagenum">1 / 6</div>
+    </section>
+
+    <!-- PAGE 2: Facts -->
+    <section class="page">
+      <div class="big">🍗</div>
+      <h2>Facts &amp; Figures</h2>
+      <p class="body">Did you know Mary is the only person in the world who can say "I'm hungry" five times in one minute AND still look cute doing it? Verified. Repeated. Documented.</p>
+      <p class="fine">Case closed. 👩🏿‍🔬</p>
+      <div class="pagenum">2 / 6</div>
+    </section>
+
+    <!-- PAGE 3: the stretched hug doodle (concept 1) -->
+    <section class="page">
+      <p class="stretch">I reallyyyyy<br>waaannnttt toooo<br>huugggg yoooouuu…<br>but you'reeeeeee<br>soooo faaaaarrrrr 🥺❤️</p>
+      <svg class="doodle" viewBox="0 0 220 150" aria-hidden="true">
+        <!-- motion dashes + hearts -->
+        <path d="M168 28 q10 -4 18 0 M172 40 q8 -3 14 0" stroke="#999" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <path d="M196 18 c-3,-6 -12,-3 -10,4 c1,5 10,10 10,10 c0,0 9,-5 10,-10 c2,-7 -7,-10 -10,-4 Z" fill="#d63333"/>
+        <path d="M208 44 c-2,-4 -8,-2 -7,3 c1,3 7,7 7,7 c0,0 6,-4 7,-7 c1,-5 -5,-7 -7,-3 Z" fill="#d63333"/>
+        <!-- character -->
+        <g stroke="#222" stroke-width="3" fill="#fff" stroke-linecap="round">
+          <ellipse cx="85" cy="78" rx="34" ry="52"/>
+          <path d="M52 62 L18 48 M18 48 l-8 -6 M18 48 l-9 2 M18 48 l-6 7"/>
+          <path d="M118 62 L152 48 M152 48 l8 -6 M152 48 l9 2 M152 48 l6 7"/>
+          <path d="M72 128 l-4 16 M98 128 l4 16"/>
+          <path d="M64 146 l-10 0 M106 146 l10 0"/>
+        </g>
+        <!-- face -->
+        <circle cx="74" cy="62" r="4.5" fill="#222"/>
+        <circle cx="96" cy="62" r="4.5" fill="#222"/>
+        <path d="M66 52 q8 -6 14 -2 M90 50 q8 -4 14 2" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M78 84 q7 6 14 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="66" cy="76" rx="6" ry="4" fill="#f9b4c2"/>
+        <ellipse cx="104" cy="76" rx="6" ry="4" fill="#f9b4c2"/>
+      </svg>
+      <p class="fine">(distance is temporary. the hungriness is permanent.)</p>
+      <div class="pagenum">3 / 6</div>
+    </section>
+
+    <!-- PAGE 4: crown / beauty (hoodie joke removed) -->
+    <section class="page">
+      <div class="big">👑</div>
+      <h2>An Official Statement</h2>
+      <p class="body">By the power vested in me (as your boyfriend), I hereby declare: Mary Anozia Abiazie — the most beautiful woman to ever walk this earth. Her beauty? Crazy. She is so fine. No debates. No appeals.</p>
+      <p class="fine">The court has spoken. 👩🏿‍⚖️</p>
+      <div class="pagenum">4 / 6</div>
+    </section>
+
+    <!-- PAGE 5: santa couple (concept 2) -->
+    <section class="page santa-page" id="santaPage">
+      <svg class="couple" viewBox="0 0 240 220" aria-hidden="true">
+        <!-- him -->
+        <g stroke="#222" stroke-width="3" fill="#fff" stroke-linecap="round">
+          <circle cx="80" cy="62" r="20"/>
+          <rect x="58" y="86" width="44" height="70" rx="10"/>
+          <path d="M58 96 L34 130 M102 96 L130 118"/>
+          <path d="M70 156 l0 44 M92 156 l0 44"/>
+          <path d="M64 200 l-12 0 M98 200 l12 0"/>
+        </g>
+        <!-- him: santa hat -->
+        <path d="M58 52 Q80 20 104 46 L102 56 Q80 36 60 58 Z" fill="#d63333" stroke="#222" stroke-width="2"/>
+        <rect x="56" y="50" width="50" height="10" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="106" cy="44" r="7" fill="#fff" stroke="#222" stroke-width="2"/>
+        <!-- her -->
+        <g stroke="#222" stroke-width="3" fill="#fff" stroke-linecap="round">
+          <circle cx="168" cy="64" r="19"/>
+          <path d="M150 60 q-4 -18 18 -20 q22 -2 18 20 q4 8 -2 12 M186 60 q4 8 -2 12" fill="#fff"/>
+          <path d="M148 96 L188 96 L198 158 L138 158 Z" rx="8"/>
+          <path d="M188 104 L210 138 M148 104 L130 118"/>
+          <path d="M158 158 l0 42 M180 158 l0 42"/>
+          <path d="M152 200 l-12 0 M186 200 l12 0"/>
+        </g>
+        <!-- her: santa hat -->
+        <path d="M148 56 Q168 26 190 48 L188 58 Q168 40 150 62 Z" fill="#d63333" stroke="#222" stroke-width="2"/>
+        <rect x="146" y="54" width="46" height="10" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="192" cy="46" r="7" fill="#fff" stroke="#222" stroke-width="2"/>
+        <!-- faces -->
+        <circle cx="73" cy="60" r="2.6" fill="#222"/><circle cx="87" cy="60" r="2.6" fill="#222"/>
+        <path d="M73 70 q7 6 14 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="161" cy="62" r="2.6" fill="#222"/><circle cx="175" cy="62" r="2.6" fill="#222"/>
+        <path d="M161 72 q7 6 14 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- held hands -->
+        <circle cx="130" cy="118" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+        <!-- big heart between them -->
+        <path d="M124 16 c-5,-9 -19,-4 -16,6 c2,8 16,16 16,16 c0,0 14,-8 16,-16 c3,-10 -11,-15 -16,-6 Z" fill="#c9252c"/>
+      </svg>
+      <p class="santa-quote">You make every day feel like <b>Christmas.</b></p>
+      <div class="santa-hearts">❤️ ❤️ ❤️</div>
+      <div class="pagenum">5 / 6</div>
+    </section>
+
+    <!-- PAGE 6: the real one -->
+    <section class="page">
+      <div class="big">🙏🏿</div>
+      <h2>The Real One</h2>
+      <p class="body">But seriously. This year had its seasons, and you were my calm in every one of them. Your prayers, your patience, your laughter — they are my favourite gift. Thank you for being mine.</p>
+      <p class="fine">This part is true. All of it. Especially this part.</p>
+      <div class="pagenum">6 / 6</div>
+    </section>
+
+    <!-- FINAL PAGE -->
+    <section class="page final">
+      <div class="frame"><img src="us.jpg" alt="Us ❤️" /></div>
+      <h2>Merry Christmas, Mary ❤️</h2>
+      <p class="body">Here's to more Decembers with you — more laughs, more food, more "look, another Christmas!" See you under the lights. 🎄</p>
+      <a class="wa" id="shareWa" target="_blank" rel="noopener">💬 Send love back on WhatsApp</a>
+      <div class="pagenum">the end ✨</div>
+    </section>
+
+  </div>
+</div>
+
+<p class="hint" id="hint">Tap the book to turn the pages 📖</p>
+<button class="flipback" id="flipback">← go back a page</button>
+
+<script>
+  const book = document.getElementById("book");
+  const pages = [...book.querySelectorAll(".page")];
+  const hint = document.getElementById("hint");
+  const back = document.getElementById("flipback");
+  let current = 0; // number of flipped pages
+
+  // stack order: earliest unflipped page on top; cover always first thing seen
+  pages.forEach((p, i) => { p.style.zIndex = pages.length - i; });
+
+  function flipForward() {
+    if (current >= pages.length - 1) return; // keep the final page visible
+    pages[current].classList.add("flipped");
+    current++;
+    update();
+  }
+  function flipBackOne() {
+    if (current <= 0) return;
+    current--;
+    pages[current].classList.remove("flipped");
+    update();
+  }
+  function update() {
+    back.style.display = current > 0 && current < pages.length ? "inline-block" : "none";
+    if (current >= pages.length - 1) hint.textContent = "The End ✨ — tap “go back” to read it again";
+    else if (current > 0) hint.textContent = "tap anywhere on the book for the next page";
+  }
+
+  book.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    if (current === pages.length - 1) return; // no more pages forward
+    flipForward();
+  });
+  document.getElementById("cover").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipForward(); }
+  });
+  back.addEventListener("click", (e) => { e.stopPropagation(); flipBackOne(); });
+
+  // share link
+  const msg = "Mary 😍 I made you a little Christmas book 🎁 Open it and read every page 👇\n\n" +
+    location.origin + location.pathname;
+  document.getElementById("shareWa").href =
+    "https://wa.me/?text=" + encodeURIComponent(msg);
+
+  // red paint-splatter border on the santa page (top & bottom bands)
+  const santaPage = document.getElementById("santaPage");
+  for (let i = 0; i < 90; i++) {
+    const d = document.createElement("span");
+    d.className = "splat";
+    const s = 1 + Math.random() * 4;
+    d.style.width = d.style.height = s + "px";
+    d.style.opacity = .35 + Math.random() * .6;
+    const topBand = Math.random() < .5;
+    const y = topBand ? Math.pow(Math.random(), 1.8) * 22 : 78 + Math.pow(Math.random(), 1.8) * 22;
+    d.style.left = Math.random() * 100 + "%";
+    d.style.top = y + "%";
+    santaPage.appendChild(d);
+  }
+
+  // stars
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const sky = document.getElementById("sky");
+    for (let i = 0; i < 34; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      s.textContent = ["✦", "✧", "⋆"][i % 3];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.fontSize = 8 + Math.random() * 14 + "px";
+      s.style.animationDuration = 2 + Math.random() * 4 + "s";
+      s.style.animationDelay = Math.random() * 3 + "s";
+      sky.appendChild(s);
+    }
+  }
+</script>
+</body>
+</html>
